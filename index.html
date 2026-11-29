@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopify GMC Misrepresentation Pre-Appeal Checklist 2026 (22-Rule Audit & Appeal Log) | StorePolicyCheck</title>
+  <meta name="description" content="Zero-credential read-only preflight checklist for Shopify Google Merchant Center Misrepresentation suspensions. Auto-scan cross-page shipping/return conflicts, ?variant= JSON-LD prices, and Jan 31, 2027 500x500 px images before clicking Request Review.">
+  <link rel="canonical" href="https://woodfuturebj-boop.github.io/shopify-gmc-preflight-checklist/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shopify GMC Misrepresentation Pre-Appeal Checklist 2026">
+  <meta property="og:description" content="Run a 1-click read-only 22-rule Shopify storefront check and verify every pre-appeal item before burning a 7-day Google Merchant Center review cooldown.">
+  <meta property="og:url" content="https://woodfuturebj-boop.github.io/shopify-gmc-preflight-checklist/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "StorePolicyCheck — Read-Only Shopify Google Merchant Center Audit Engine",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Chrome Extension, Model Context Protocol (MCP)",
+        "url": "https://storepolicycheck.com",
+        "description": "Zero-credential external verifier checking public Shopify storefronts across 22 Google Merchant Center Misrepresentation rules, ?variant= JSON-LD price parity, and up to 5,000 SKUs for the Jan 31, 2027 500x500 px image rule.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Public Storefront Baseline Check ($0 if clean)",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Single-Store Fix & Re-Review Appeal Kit Pass (One-Time, No Subscription)",
+            "price": "29.00",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do Shopify stores with all four policy pages still get suspended for GMC Misrepresentation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google's automated review crawlers cross-compare promises across your announcement bar, product pages, /policies/shipping-policy, /policies/refund-policy, ProductGroup/Offer JSON-LD schema, and /cart/add.js cart responses. Mismatched free-shipping thresholds, missing return-postage responsibility, bundle/subscription app ?variant= price overrides, or undisclosed 3PL fulfillment trigger Misrepresentation holds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does StorePolicyCheck require Shopify Admin OAuth permissions or theme app scripts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. StorePolicyCheck inspects public storefront HTML and public JSON endpoints only—0 KB injected scripts, zero Shopify Admin write scopes, and zero Google Merchant Center API tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the $29 one-time Pass unlock compared to the free scan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clean stores with zero confirmed public conflicts pay $0. When conflicts exist, the $29 one-time Single-Store Pass (no auto-renewing subscription) unlocks all locked conflict evidence cards, ready-to-paste Shopify policy & Liquid fixes, a timestamped English GMC Re-Review Appeal Change-Log, a 90-second verification video outline, and 5 live verification re-checks within 14 days."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --canvas: #eeeeeb;
+      --paper: #faf9f5;
+      --white: #ffffff;
+      --sunken: #e5e3dc;
+      --sand: #e4dac9;
+      --ink: #1c1d1f;
+      --ink-muted: #4d4f53;
+      --ink-subtle: #5f6166;
+      --line: rgba(28, 29, 31, 0.14);
+      --line-strong: rgba(28, 29, 31, 0.28);
+      --field-border: #85857f;
+      --brand: #b54313;
+      --brand-text: #9a380d;
+      --verified-fg: #1e6a3b;
+      --verified-bg: #e6f2ea;
+      --verified-border: #a8d0b4;
+      --missing-fg: #8a4b00;
+      --missing-bg: #fcf1e0;
+      --missing-border: #e9c48f;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 80px; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--brand-text); text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 249, 245, 0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      border: 1.5px solid var(--paper);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .nav-links a { text-decoration: none; font-weight: 500; color: var(--ink-muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: underline; }
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 32px 16px 64px;
+    }
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 28px 20px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 768px) {
+      .hero { padding: 40px 36px; }
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--verified-border);
+      background: var(--verified-bg);
+      color: var(--verified-fg);
+    }
+    .pill-warn {
+      border-color: var(--missing-border);
+      background: var(--missing-bg);
+      color: var(--missing-fg);
+    }
+    h1 {
+      font-size: 26px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+    @media (min-width: 768px) {
+      h1 { font-size: 36px; }
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 65ch;
+    }
+    .scan-box {
+      background: var(--white);
+      border: 1.5px solid var(--line-strong);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .scan-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .scan-form { flex-direction: row; align-items: stretch; }
+    }
+    .scan-input {
+      flex: 1;
+      min-height: 48px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-family: var(--font-mono);
+      color: var(--ink);
+      background: var(--paper);
+      border: 1.5px solid var(--field-border);
+      border-radius: 8px;
+    }
+    .scan-input:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+      background: var(--white);
+    }
+    .scan-btn {
+      min-height: 48px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--paper);
+      background: var(--ink);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .scan-btn:hover { background: #2e3034; }
+    .scan-meta {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-subtle);
+    }
+    .quick-actions {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 20px;
+      margin-bottom: 32px;
+    }
+    @media (min-width: 768px) {
+      .section { padding: 32px; }
+    }
+    h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .section-lead {
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+    }
+    .progress-bar-wrap {
+      background: var(--sunken);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: var(--white);
+      border: 1px solid var(--field-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--verified-fg);
+      transition: width 0.2s ease;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--field-border);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .cluster-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .check-item:hover { border-color: var(--field-border); }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--verified-fg);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.done {
+      background: var(--verified-bg);
+      border-color: var(--verified-border);
+    }
+    .rule-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-subtle);
+      background: var(--sunken);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+    .dark-callout {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 32px;
+    }
+    .dark-callout h2 { color: var(--paper); }
+    .dark-callout p { color: #b8b6ae; margin: 8px 0 18px; max-width: 65ch; }
+    .dark-callout a.cta-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      background: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-right: 12px;
+      margin-bottom: 8px;
+    }
+    .dark-callout a.cta-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid #b8b6ae;
+      color: var(--paper);
+      font-weight: 500;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-right: 12px;
+      margin-bottom: 8px;
+    }
+    footer {
+      background: var(--sand);
+      border-top: 1px solid var(--line);
+      padding: 32px 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://storepolicycheck.com/?utm_source=github_pages_en">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>StorePolicyCheck Preflight Guard</span>
+      </a>
+      <nav class="nav-links" aria-label="Quick tools">
+        <a href="#checklist">22-Rule Checklist</a>
+        <a href="https://storepolicycheck.com/tools/gmc-misrepresentation-appeal-letter-generator?utm_source=github_pages_en">Appeal Letter Generator</a>
+        <a href="https://chromewebstore.google.com/detail/nnmaddhdpgckcdnocdlkhbnfhjghmadb" target="_blank" rel="noopener">Chrome Extension</a>
+        <a href="https://github.com/woodfuturebj-boop/storepolicycheck-mcp">MCP Server</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="badge-row">
+        <span class="pill">Zero Admin Write Access · 100% Read-Only</span>
+        <span class="pill pill-warn">Jan 31, 2027 Google 500×500 px Image Deadline Ready</span>
+      </div>
+      <h1 id="hero-heading">Shopify Google Merchant Center Pre-Appeal Checklist &amp; 1-Click Verifier (2026)</h1>
+      <p class="subtitle">
+        Don't burn a 7-day Google Merchant Center review cooldown on hidden cross-page contradictions. Paste your Shopify storefront URL (or a disapproved <code>?variant=</code> product link) to auto-run a 22-rule read-only audit in 20 seconds.
+      </p>
+
+      <div class="scan-box">
+        <form class="scan-form" action="https://storepolicycheck.com" method="GET" id="hero-scan-form">
+          <input type="hidden" name="autostart" value="1">
+          <input type="hidden" name="utm_source" value="github_pages_en">
+          <input
+            class="scan-input"
+            type="text"
+            name="url"
+            id="store-url-input"
+            required
+            aria-label="Public Shopify storefront or product URL"
+            placeholder="https://yourstore.com"
+          >
+          <button class="scan-btn" type="submit">Run Free 22-Rule Scan →</button>
+        </form>
+        <div class="scan-meta">
+          <span><strong>$0 if clean</strong> · Optional $29 one-time Pass (no recurring subscription) if conflicts exist</span>
+          <span>US, UK, EU, CA &amp; AU storefronts</span>
+        </div>
+        <div class="quick-actions">
+          <span>Free tools:</span>
+          <a href="https://storepolicycheck.com/tools/gmc-misrepresentation-appeal-letter-generator?utm_source=github_pages_en">GMC Appeal Change-Log Generator</a>
+          <span>·</span>
+          <a href="https://chromewebstore.google.com/detail/nnmaddhdpgckcdnocdlkhbnfhjghmadb" target="_blank" rel="noopener">Official Chrome Web Store Extension</a>
+          <span>·</span>
+          <a href="https://storepolicycheck.com/tools/gmc-image-size-checker?utm_source=github_pages_en">5,000-SKU 500×500 Image Checker</a>
+          <span>·</span>
+          <a href="https://storepolicycheck.com/tools/shopify-variant-json-ld-price-checker?utm_source=github_pages_en">?variant= JSON-LD Price Checker</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">5-Phase / 22-Item GMC Misrepresentation Pre-Appeal Checklist</h2>
+      <p class="section-lead">Progress saves automatically in your browser. Verify every item before clicking <strong>Request Review</strong>:</p>
+
+      <div class="progress-bar-wrap">
+        <div><strong>Checklist progress: <span id="checked-count">0</span> / 22 verified</strong></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+        <button type="button" class="reset-btn" id="reset-checks">Reset</button>
+      </div>
+
+      <div class="cluster-title">Phase 1: Shipping Thresholds, Handling Days &amp; 3PL Transparency</div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-rule="E01"><div><span class="rule-code">01</span><strong>Announcement bar vs. Shipping Policy parity:</strong> Free-shipping threshold matches <code>/policies/shipping-policy</code> to the exact dollar/pound/euro.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E02"><div><span class="rule-code">02</span><strong>Flat shipping rate parity:</strong> Paid shipping rates match across policy pages, product accordions, and guest checkout.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E03"><div><span class="rule-code">03</span><strong>Explicit order handling window:</strong> Order cutoff time and business handling days (e.g., <code>1–2 business days</code>) are stated clearly.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E04"><div><span class="rule-code">04</span><strong>Realistic transit days per target country:</strong> Domestic vs. cross-border transit ranges are stated honestly without fake overnight claims.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E05"><div><span class="rule-code">05</span><strong>Corporate registration vs. 3PL warehouse disclosure:</strong> If registered in HK/UK/WY while shipping from a 3PL warehouse, both legal entity and fulfillment origin are disclosed transparently.</div></li>
+      </ul>
+
+      <div class="cluster-title">Phase 2: Return Window, Postage Responsibility &amp; Statutory Minimums</div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-rule="E06"><div><span class="rule-code">06</span><strong>Return window parity:</strong> PDP trust badges (e.g., 30-Day Returns), FAQ, and <code>/policies/refund-policy</code> state the exact same day count.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E07"><div><span class="rule-code">07</span><strong>UK &amp; EU 14-day statutory cooling-off minimum:</strong> UK/EU storefronts allow at least 14 calendar days from delivery.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E08"><div><span class="rule-code">08</span><strong>Return shipping postage responsibility:</strong> Clearly states who pays return shipping for defective items vs. buyer remorse.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E09"><div><span class="rule-code">09</span><strong>Restocking fee disclosure:</strong> Explicitly states <code>$0 restocking fee</code> (or exact percentage) matching GMC Return Settings.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E10"><div><span class="rule-code">10</span><strong>Return address / RMA instructions &amp; refund timeline:</strong> States how customers obtain a return label/address and exact business days to refund.</div></li>
+      </ul>
+
+      <div class="cluster-title">Phase 3: Business Entity, DNS MX Email &amp; Cart Fee Integrity</div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-rule="E11"><div><span class="rule-code">11</span><strong>Consistent physical street address:</strong> Footer, Contact Us, Terms of Service, and Privacy Policy show the same verifiable address.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E12"><div><span class="rule-code">12</span><strong>Deliverable custom-domain support email (DNS MX):</strong> Support email publishes valid MX records and contains zero template emails.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E13"><div><span class="rule-code">13</span><strong>ICANN RDAP domain age honesty:</strong> About Us founding year claims do not contradict public domain registration dates.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E14"><div><span class="rule-code">14</span><strong>Zero auto-injected <code>/cart/add.js</code> fees:</strong> Adding 1 item to cart does not silently add paid shipping protection or hidden surcharges.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E15"><div><span class="rule-code">15</span><strong>HTTP 200 policy links &amp; zero placeholders:</strong> All footer links resolve cleanly with zero <code>[INSERT]</code> or <code>Lorem ipsum</code> text.</div></li>
+      </ul>
+
+      <div class="cluster-title">Phase 4: <code>?variant=</code> JSON-LD Price Parity &amp; App Overrides</div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-rule="E16"><div><span class="rule-code">16</span><strong><code>?variant=</code> visible price = JSON-LD <code>Offer.price</code>:</strong> Every variant URL renders matching visible buy-box and structured data prices.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E17"><div><span class="rule-code">17</span><strong>Bundle &amp; subscription app default state:</strong> Kaching/WideBundle defaults to 1-unit pack; Recharge/Seal defaults to One-Time Purchase.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E18"><div><span class="rule-code">18</span><strong>Single clean <code>hasMerchantReturnPolicy</code> schema:</strong> Dawn <code>{{ product | structured_data }}</code> is not duplicated by conflicting SEO app JSON-LD blocks.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E19"><div><span class="rule-code">19</span><strong>Authentic BFCM compare-at pricing:</strong> No fake evergreen countdown timers or storewide inflated strikethrough prices.</div></li>
+      </ul>
+
+      <div class="cluster-title">Phase 5: Jan 31, 2027 <code>500×500 px</code> Images, Titles &amp; Re-Review Appeal Log</div>
+      <ul class="checklist">
+        <li class="check-item"><input type="checkbox" data-rule="E20"><div><span class="rule-code">20</span><strong>All product &amp; gallery images ≥ 500 × 500 px:</strong> Compliant with Google's mandatory January 31, 2027 image size &amp; aspect-ratio specification.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E21"><div><span class="rule-code">21</span><strong>Catalog title, GTIN &amp; shipping weight hygiene:</strong> Zero promotional overlays/caps in titles, valid GTINs, and non-zero physical weights.</div></li>
+        <li class="check-item"><input type="checkbox" data-rule="E22"><div><span class="rule-code">22</span><strong><code>robots.txt</code> crawler access + timestamped GMC Appeal Change-Log:</strong> <code>Googlebot</code> &amp; <code>Storebot-Google</code> permitted, and a URL-by-URL Appeal Change-Log prepared before clicking Request Review.</div></li>
+      </ul>
+    </section>
+
+    <section class="dark-callout" aria-labelledby="appeal-kit-heading">
+      <h2 id="appeal-kit-heading">Need Ready-to-Paste Fixes &amp; a Timestamped English GMC Appeal Change-Log?</h2>
+      <p>Run a free scan first ($0 if clean). If conflicts are found, the $29 one-time Single-Store Pass unlocks aligned policy &amp; Liquid patches, a timestamped GMC Re-Review Appeal Change-Log, a 90-second verification video outline, and 5 live verification re-checks—with zero monthly subscription.</p>
+      <div>
+        <a class="cta-light" href="https://storepolicycheck.com/tools/gmc-misrepresentation-appeal-letter-generator?utm_source=github_pages_en">Open GMC Appeal Letter Generator →</a>
+        <a class="cta-outline" href="https://chromewebstore.google.com/detail/nnmaddhdpgckcdnocdlkhbnfhjghmadb" target="_blank" rel="noopener">Install Chrome Extension</a>
+        <a class="cta-outline" href="https://storepolicycheck.com/compare/shopify-gmc-audit-tools?utm_source=github_pages_en">Compare 8 GMC Audit Tools</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p><strong>StorePolicyCheck</strong> · Independent read-only Shopify Google Merchant Center diagnostic software (not affiliated with Google LLC or Shopify Inc.). Inspects public storefront data only; does not guarantee reinstatement.</p>
+      <p>
+        <a href="https://storepolicycheck.com/?utm_source=github_pages_en_footer">StorePolicyCheck Home</a> ·
+        <a href="https://storepolicycheck.com/sample?utm_source=github_pages_en_footer">Sample Report</a> ·
+        <a href="https://storepolicycheck.com/tools/gmc-misrepresentation-appeal-letter-generator?utm_source=github_pages_en_footer">Appeal Letter Generator</a> ·
+        <a href="https://chromewebstore.google.com/detail/nnmaddhdpgckcdnocdlkhbnfhjghmadb">Chrome Web Store</a> ·
+        <a href="https://github.com/woodfuturebj-boop/storepolicycheck-mcp">Open-Source MCP Server</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'spc_en_gmc_22_checks_v1';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('.check-item input[type="checkbox"]'));
+      var countEl = document.getElementById('checked-count');
+      var fillEl = document.getElementById('progress-fill');
+      var resetBtn = document.getElementById('reset-checks');
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+
+      function render() {
+        var done = 0;
+        boxes.forEach(function (box) {
+          var li = box.closest('.check-item');
+          if (box.checked) {
+            done += 1;
+            if (li) li.classList.add('done');
+          } else if (li) {
+            li.classList.remove('done');
+          }
+        });
+        if (countEl) countEl.textContent = String(done);
+        if (fillEl) fillEl.style.width = Math.round((done / boxes.length) * 100) + '%';
+      }
+
+      boxes.forEach(function (box) {
+        var key = box.getAttribute('data-rule');
+        if (key && saved[key]) box.checked = true;
+        box.addEventListener('change', function () {
+          if (key) {
+            saved[key] = box.checked;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+          }
+          render();
+        });
+        var li = box.closest('.check-item');
+        if (li) {
+          li.addEventListener('click', function (ev) {
+            if (ev.target !== box && ev.target.tagName !== 'A') {
+              box.checked = !box.checked;
+              box.dispatchEvent(new Event('change'));
+            }
+          });
+        }
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          saved = {};
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          boxes.forEach(function (b) { b.checked = false; });
+          render();
+        });
+      }
+
+      var form = document.getElementById('hero-scan-form');
+      var input = document.getElementById('store-url-input');
+      if (form && input) {
+        form.addEventListener('submit', function () {
+          var v = input.value.trim();
+          if (v && !/^https?:\/\//i.test(v)) {
+            input.value = 'https://' + v;
+          }
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
